@@ -1,0 +1,76 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "Etc/UTC",
+  "schedule": [
+    "before 5am on Monday"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 5am on Monday"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Keep FluentAssertions on the MIT-licensed 7.x line",
+      "matchPackageNames": [
+        "/^FluentAssertions$/"
+      ],
+      "allowedVersions": "<8.0.0"
+    },
+    {
+      "description": "Group .NET analyzer updates",
+      "matchPackageNames": [
+        "/^Microsoft\\.CodeAnalysis/",
+        "/^StyleCop/",
+        "/Analyzers$/"
+      ],
+      "groupName": "dotnet-analyzers"
+    },
+    {
+      "description": "Group .NET test stack updates",
+      "matchPackageNames": [
+        "/^xunit/",
+        "/^Microsoft\\.NET\\.Test\\.Sdk$/",
+        "/^coverlet/",
+        "/^FluentAssertions$/",
+        "/^NSubstitute/"
+      ],
+      "groupName": "dotnet-test-stack"
+    },
+    {
+      "description": "Group Atya internal package updates",
+      "matchPackageNames": [
+        "/^Atya\\./"
+      ],
+      "groupName": "atya-internal"
+    },
+    {
+      "description": "Automerge pinned GitHub Actions digest updates after CI",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Require Dependency Dashboard approval for major updates",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
